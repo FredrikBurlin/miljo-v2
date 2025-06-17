@@ -1,0 +1,276 @@
+/* LGBTQIA+ */
+.lgbt {
+  background: linear-gradient(
+    45deg,
+    #fe0000 16.66%,
+    #fd8c00 16.66%,
+    33.32%,
+    #ffe500 33.32%,
+    49.98%,
+    #119f0b 49.98%,
+    66.64%,
+    #0644b3 66.64%,
+    83.3%,
+    #c22edc 83.3%
+  );
+}
+
+.transgender {
+  background: linear-gradient(
+    45deg,
+    #5bcefa 20%,
+    #f5a9b8 20%,
+    40%,
+    #ffffff 40%,
+    60%,
+    #f5a9b8 60%,
+    80%,
+    #5bcefa 80%
+  );
+}
+
+.philly {
+  background: linear-gradient(
+    45deg,
+    #181818 12.5%,
+    #784f17 12.5%,
+    25%,
+    #fe0000 25%,
+    37.5%,
+    #fd8c00 37.5%,
+    50%,
+    #ffe500 50%,
+    62.5%,
+    #119f0b 62.5%,
+    75%,
+    #0644b3 75%,
+    87.5%,
+    #c22edc 87.5%
+  );
+}
+
+.genderfluid {
+  background: linear-gradient(
+    45deg,
+    #ff77a3 20%,
+    #ffffff 20%,
+    40%,
+    #be18d6 40%,
+    60%,
+    #181818 60%,
+    80%,
+    #333ebd 80%
+  );
+}
+
+.bisexual {
+  background: linear-gradient(
+    45deg,
+    #d60270 40%,
+    #9b4f96 40%,
+    60%,
+    #0038a8 60%
+  );
+}
+
+.jk {
+  background: linear-gradient(
+    45deg,
+    rgb(254, 0, 0) 16.66%,
+    rgb(253, 140, 0) 16.66%,
+    33.32%,
+    rgb(255, 229, 0) 33.32%,
+    49.98%,
+    rgb(17, 159, 11) 49.98%,
+    66.64%,
+    rgb(6, 68, 179) 66.64%,
+    83.3%,
+    rgb(194, 46, 220) 83.3%
+  );
+}
+
+/* Nations */
+.australia {
+  background: linear-gradient(
+    180deg,
+    #012169 14.285%,
+    #012169 14.285%,
+    28.57%,
+    #e4002b 28.57%,
+    42.855%,
+    #ffffff 42.855%,
+    57.14%,
+    #e4002b 57.14%,
+    71.425%,
+    #012169 71.425%,
+    85.71%,
+    #012169 85.71%
+  );
+}
+
+.sweden {
+  background: linear-gradient(
+    45deg,
+    rgb(0, 85, 155) 40%,
+    rgb(255, 206, 0) 40%,
+    60%,
+    rgb(0, 85, 155) 60%
+  );
+}
+
+.japan {
+  background: radial-gradient(
+    circle,
+    rgb(188, 0, 45) 30%,
+    rgb(255, 255, 255) 30%
+  );
+}
+
+.india {
+  background: linear-gradient(
+    180deg,
+    #ff9933 33.33%,
+    #ffffff 33.33%,
+    48.33%,
+    #000080 48.33%,
+    51.66%,
+    #ffffff 51.66%,
+    66.66%,
+    #138808 66.66%
+  );
+}
+.usa {
+  background: linear-gradient(
+    45deg,
+    #b22234 33.33%,
+    #ffffff 33.33%,
+    66.66%,
+    #3c3b6e 66.66%
+  );
+}
+
+.brazil {
+  background: radial-gradient(circle, #009b3a 30%, #ffdf00 30%);
+}
+
+.germany {
+  background: linear-gradient(
+    90deg,
+    #000000 33.33%,
+    #dd0000 33.33%,
+    66.66%,
+    #ffce00 66.66%
+  );
+}
+
+.southKorea {
+  background: radial-gradient(circle, #003478 30%, #c60c30 30%);
+}
+
+.canada {
+  background: linear-gradient(
+    90deg,
+    #ff0000 50%,
+    #ffffff 50%,
+    100%,
+    #ff0000 100%
+  );
+}
+
+.mexico {
+  background: radial-gradient(circle, #006847 30%, #ce1126 30%);
+}
+
+.italy {
+  background: linear-gradient(
+    0deg,
+    #009246 33.33%,
+    #ffffff 33.33%,
+    66.66%,
+    #ce2b37 66.66%
+  );
+}
+
+.australia {
+  background: radial-gradient(circle, #00008b 30%, #ffffff 30%);
+}
+
+.france {
+  background: linear-gradient(
+    0deg,
+    #002395 33.33%,
+    #ffffff 33.33%,
+    66.66%,
+    #ed2939 66.66%
+  );
+}
+
+.uk {
+  background: linear-gradient(
+    45deg,
+    #00247d 40%,
+    #cf142b 40%,
+    60%,
+    #00247d 60%
+  );
+}
+
+.nigeria {
+  background: radial-gradient(circle, #008753 30%, #ffffff 30%);
+}
+
+.spain {
+  background: linear-gradient(
+    45deg,
+    #aa151b 40%,
+    #f1bf00 40%,
+    60%,
+    #aa151b 60%
+  );
+}
+
+.southAfrica {
+  background: radial-gradient(circle, #007a4d 30%, #b57d2e 30%);
+}
+
+.egypt {
+  background: linear-gradient(
+    90deg,
+    #ce1126 33.33%,
+    #ffffff 33.33%,
+    66.66%,
+    #000000 66.66%
+  );
+}
+
+.newZealand {
+  background: radial-gradient(circle, #00247d 30%, #cc142b 30%);
+}
+
+.netherlands {
+  background: linear-gradient(
+    90deg,
+    #21468b 33.33%,
+    #ffffff 33.33%,
+    66.66%,
+    #ae1c28 66.66%
+  );
+}
+
+.turkey {
+  background: radial-gradient(circle, #e30a17 30%, #ffffff 30%);
+}
+
+.greece {
+  background: linear-gradient(
+    45deg,
+    #0d5eaf 40%,
+    #ffffff 40%,
+    60%,
+    #0d5eaf 60%
+  );
+}
+
+.poland {
+  background: radial-gradient(circle, #dc143c 30%, #ffffff 30%);
+}
