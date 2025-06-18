@@ -1,14 +1,20 @@
-export function injectBadgeCSS(miljoUser, miljoColor, showShadow = "") {
+import { cssBackground } from "../../../libs/utils.js";
+
+export function injectBadgeCSS(miljoUser, miljoColor, miljoFlag = "gradient", showShadow = "") {
   // Remove any previous style to avoid duplicates
   const prev = document.getElementById('miljo-badge-style');
   if (prev) prev.remove();
+
+  // Debug: log the background value
+  const bg = cssBackground(miljoFlag, miljoColor);
+  console.log('[Miljo] Badge background:', bg);
 
   const style = document.createElement('style');
   style.id = 'miljo-badge-style';
   style.textContent = `
     .appLauncher.slds-context-bar__icon-action::after {
       border-radius: 2rem !important;
-      background: hsl(${miljoColor}, 90%, 50%);
+      background: ${bg};
       color: white;
       padding-top: 0.2rem !important;
       padding-right: 0.4rem !important;
@@ -33,3 +39,4 @@ export function observeBadgeInjection(miljoUser, miljoColor, showShadow = "") {
   observer.observe(document.body, { childList: true, subtree: true });
   injectBadgeCSS(miljoUser, miljoColor, showShadow);
 } 
+//background: ${cssBackground(miljoFlag, miljoColor)};

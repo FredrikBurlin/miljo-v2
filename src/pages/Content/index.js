@@ -23,8 +23,8 @@ window.updateFavIcon = updateFavIcon;
       symbol: data.symbol || "salesforce1",
       flag: data.flag || "gradient"
     });
-    // Inject badge with user and color from storage
-    injectBadgeCSS(data.user || "Cloudy", data.color || "187");
+    // Inject badge with user, color, and flag from storage
+    injectBadgeCSS(data.user || "Cloudy", data.color || "187", data.flag || "gradient");
   });
 })();
 
@@ -36,11 +36,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       symbol: message.symbol,
       flag: message.flag,
     });
-    // Also update badge with new user and color from storage
+    // Also update badge with new user, color, and flag from storage
     const hostKey = getMiljoHost(window.location.href);
     chrome.storage.sync.get([hostKey], (result) => {
       const data = result[hostKey] || {};
-      injectBadgeCSS(data.user || "Cloudy", data.color || "187");
+      injectBadgeCSS(data.user || "Cloudy", data.color || "187", data.flag || "gradient");
     });
   }
 });
