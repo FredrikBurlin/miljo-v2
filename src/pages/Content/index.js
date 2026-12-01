@@ -1,46 +1,59 @@
-import { printLine } from './modules/printLine';
 import { injectBadgeCSS } from './modules/injectBadge';
 import { updateFavIcon } from './modules/injectFavIcon';
-import { getMiljoHost } from '../../utils/getMiljoHost';
+import { getMiljoHost, isProductionHost } from '../../utils/getMiljoHost';
+import { normalizeStyle, normalizeFont, normalizeTextColor } from '../../libs/theme';
 
-console.log('Content script works!');
-console.log('Must reload extension for modifications to take effect.');
+// No "already loaded" guard on purpose: after the extension is reloaded, the
+// old copy of this script is orphaned (its chrome.* listeners are dead) but a
+// window flag it set would survive and block the fresh copy the popup injects.
+// The popup only injects when nothing answers its ping, so this can't run twice.
 
-printLine("Using the 'printLine' function from the Print Module");
+const DEFAULTS = { user: 'Cloudy', color: '187', symbol: 'salesforce1' };
+const hostKey = getMiljoHost(window.location.href);
 
-// Expose injectBadgeCSS to window for scripting
-window.injectBadgeCSS = injectBadgeCSS;
-// Expose updateFavIcon to window for scripting
-window.updateFavIcon = updateFavIcon;
+// What's currently shown — saved settings, or a live preview from the popup.
+let current = {};
 
-// On page load, inject badge using storage values
-(function() {
-  const hostKey = getMiljoHost(window.location.href);
-  chrome.storage.sync.get([hostKey], (result) => {
-    const data = result[hostKey] || {};
-    updateFavIcon({
-      color: data.color || "187",
-      symbol: data.symbol || "salesforce1",
-      flag: data.flag || "gradient"
-    });
-    // Inject badge with user, color, and flag from storage
-    injectBadgeCSS(data.user || "Cloudy", data.color || "187", data.flag || "gradient");
+const apply = (settings = {}) => {
+  current = settings;
+  const s = { ...DEFAULTS, ...settings };
+  // `flag` is the pre-gradient setting name; map it onto a style.
+  const style = normalizeStyle(s.style ?? s.flag);
+  updateFavIcon({ color: s.color, symbol: s.symbol, style });
+  injectBadgeCSS({
+    user: s.user,
+    color: s.color,
+    style,
+    font: normalizeFont(s.font),
+    textColor: normalizeTextColor(s.textColor),
+    symbol: s.symbol,
+    production: isProductionHost(window.location.hostname),
   });
-})();
+};
 
-// Listen for messages from the popup to update the favicon and badge
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === "UPDATE_FAVICON") {
-    updateFavIcon({
-      color: message.color,
-      symbol: message.symbol,
-      flag: message.flag,
-    });
-    // Also update badge with new user, color, and flag from storage
-    const hostKey = getMiljoHost(window.location.href);
-    chrome.storage.sync.get([hostKey], (result) => {
-      const data = result[hostKey] || {};
-      injectBadgeCSS(data.user || "Cloudy", data.color || "187", data.flag || "gradient");
-    });
-  }
+const applySaved = () => chrome.storage.sync.get([hostKey], (r) => apply(r[hostKey]));
+
+// On page load, apply the saved settings for this org. Lightning renders its
+// header after load, so apply once more then (picks up the heading font used
+// by the "Classic" badge font).
+applySaved();
+// Re-apply what's shown (not what's saved, or it would undo a live preview).
+window.addEventListener('load', () => setTimeout(() => apply(current), 1500), { once: true });
+
+// Saved from the popup (in this or any other tab of the same org).
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'sync' && changes[hostKey]) apply(changes[hostKey].newValue);
+});
+
+// Live preview while the popup is open. When the popup closes, fall back to
+// whatever is saved, so unsaved edits (Cancel / click away) are reverted.
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== 'miljo-preview') return;
+  port.onMessage.addListener((msg) => apply(msg.settings));
+  port.onDisconnect.addListener(applySaved);
+});
+
+// Lets the popup check whether a live copy of this script is in the tab.
+chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  if (msg.type === 'MILJO_PING') sendResponse({ ok: true });
 });

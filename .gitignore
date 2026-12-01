@@ -1,3 +1,11 @@
 /build
 /node_modules
 /zip
+# macOS
+.DS_Store
+
+# Salesforce CLI local state
+.sfdx/
+
+# Old Miljö project (separate git repo, kept locally)
+oldMiljo/

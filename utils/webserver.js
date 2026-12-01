@@ -9,31 +9,17 @@ var WebpackDevServer = require('webpack-dev-server'),
   env = require('./env'),
   path = require('path');
 
-var options = config.chromeExtensionBoilerplate || {};
-var excludeEntriesToHotReload = options.notHotReload || [];
-
-for (var entryName in config.entry) {
-  if (excludeEntriesToHotReload.indexOf(entryName) === -1) {
-    config.entry[entryName] = [
-      'webpack/hot/dev-server',
-      `webpack-dev-server/client?hot=true&hostname=localhost&port=${env.PORT}`,
-    ].concat(config.entry[entryName]);
-  }
-}
-
+// Remove HMR-related config for Chrome extensions (causes issues with content scripts)
 delete config.chromeExtensionBoilerplate;
 
 var compiler = webpack(config);
 
 var server = new WebpackDevServer(
   {
-    https: false,
-    hot: true,
+    hot: false,
     liveReload: false,
-    client: {
-      webSocketTransport: 'sockjs',
-    },
-    webSocketServer: 'sockjs',
+    client: false,
+    webSocketServer: false,
     host: 'localhost',
     port: env.PORT,
     static: {
@@ -43,14 +29,11 @@ var server = new WebpackDevServer(
       publicPath: `http://localhost:${env.PORT}/`,
       writeToDisk: true,
     },
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-    },
-    allowedHosts: 'all',
   },
   compiler
 );
 
 (async () => {
   await server.start();
+  console.log(`\nWebpack watching for changes...\nFiles written to: ${path.join(__dirname, '../build')}\n`);
 })();

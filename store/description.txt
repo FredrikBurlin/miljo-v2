@@ -1,0 +1,48 @@
+Know which Salesforce org you're in, at a glance.
+
+When you work across production, sandboxes, scratch orgs and developer orgs, every tab looks the same, and it's easy to make a change in the wrong org. Miljö gives each org its own name badge, colored favicon and look, plus a warning line on production.
+
+MAIN FEATURES
+- Name badge: shows the org's name as a colored badge in the Salesforce header. If Salesforce shows its own org badge ("Sandbox (NAME)"), Miljö restyles that badge instead of adding a second one.
+- Colored favicon: pick from 500+ Salesforce (SLDS) utility icons, filled with the org's color, so you can find the right browser tab instantly.
+- Production warning line: a colored line at the top of the page on production orgs only. Sandboxes, scratch orgs and developer orgs don't get it.
+- Live preview: changes show on the page as you make them. Cancel puts everything back.
+
+MAKE IT YOURS
+- Color: any hue, or Random
+- 8 styles: Solid, Shade, Blend, Vivid, Lo-fi, Pastel, Neon and Prism
+- Text color: white, black or any color
+- 6 badge fonts: Classic (Salesforce's own heading font), Script, Elegant, Typewriter, Marker and Retro
+- "I'm feeling lucky": one click picks a random look
+
+HOW IT WORKS
+1. Open one of your Salesforce orgs and click the Miljö icon.
+2. Enter a name for the org.
+3. Click "I'm feeling lucky", or open Customize to pick the icon, color, style and font.
+4. Click Save. Every open tab of that org updates right away.
+
+Settings are saved per org and sync through your Chrome profile. Works in Lightning Experience and on Setup pages. In Salesforce Classic, the favicon and the production line work too.
+
+PRIVACY AND PERMISSIONS
+Miljö doesn't collect, sell or send any data. Everything stays in your browser. Here is why it asks for each permission:
+- "Read and change your data on Salesforce sites" (salesforce.com, force.com, salesforce-setup.com, visualforce.com): needed to change the tab icon, show the badge and the production line, and to read the page address so Miljö knows which org's settings to use. Miljö runs only on these Salesforce domains, never on other websites.
+- Storage: saves each org's name, color, icon, style and font. The settings sync through your own Chrome profile, not to any server.
+- Scripting: if a Salesforce tab was already open before you installed or updated Miljö, this lets the popup start Miljö in that tab, so you can preview changes without reloading the page.
+
+WHAT'S NEW IN 1.0
+- Redesigned settings window built on Salesforce Lightning Design System 2
+- Live preview: see changes on the page while you edit
+- 8 color styles, 6 badge fonts and free text color
+- "I'm feeling lucky" for a one-click random look
+- Restyles Salesforce's own org badge when it's shown
+- Production warning line now shows on production orgs only
+- Much faster: the settings window opens instantly and the favicon is a fraction of its old size
+
+TROUBLESHOOTING
+If the Miljö icon doesn't appear in the toolbar, click Chrome's extensions icon (the puzzle piece) and pin Miljö.
+
+THANKS TO
+- Salesforce Lightning Design System (SLDS) for the icons and design resources
+- Fonts from Google Fonts: Pacifico, Playfair Display, Special Elite, Permanent Marker and Monoton (SIL Open Font License)
+
+Miljö is not affiliated with or endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.

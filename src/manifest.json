@@ -1,10 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Miljo",
-  "description": "Help you differentiate mulitple Salesforce Orgs",
-  "version": "0.0.3.0",
-  "options_page": "options.html",
-  "background": { "service_worker": "background.bundle.js" },
+  "name": "Miljö: Colored Favicons & Org Badges for Salesforce",
+  "short_name": "Miljö",
+  "description": "Color-code your Salesforce orgs: name badge, custom favicon and a production warning line. Tell Production from Sandbox at a glance.",
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
@@ -13,27 +11,44 @@
       "48": "miljo48.png",
       "128": "miljo128.png"
     },
-    "default_title": "Miljö Salesforce org settings"
+    "default_title": "Miljö: style this Salesforce org"
   },
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*", "<all_urls>"],
-      "js": ["contentScript.bundle.js"],
-      "css": ["content.styles.css"]
+      "matches": [
+        "https://*.salesforce.com/*",
+        "https://*.force.com/*",
+        "https://*.salesforce-setup.com/*",
+        "https://*.visualforce.com/*"
+      ],
+      "js": [
+        "contentScript.bundle.js"
+      ]
     }
   ],
-  "devtools_page": "devtools.html",
   "web_accessible_resources": [
     {
-      "resources": ["content.styles.css", "miljo128.png", "miljo32.png"],
-      "matches": []
+      "resources": [
+        "fonts/*.woff2"
+      ],
+      "matches": [
+        "https://*.salesforce.com/*",
+        "https://*.force.com/*",
+        "https://*.salesforce-setup.com/*",
+        "https://*.visualforce.com/*"
+      ]
     }
   ],
   "permissions": [
     "storage",
-    "activeTab"
+    "scripting"
   ],
-  "host_permissions": ["https://*.salesforce.com/*", "https://*.force.com/*"],
+  "host_permissions": [
+    "https://*.salesforce.com/*",
+    "https://*.force.com/*",
+    "https://*.salesforce-setup.com/*",
+    "https://*.visualforce.com/*"
+  ],
   "icons": {
     "16": "miljo16.png",
     "32": "miljo32.png",
